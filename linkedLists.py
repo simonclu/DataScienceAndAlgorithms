@@ -1,3 +1,10 @@
+"""
+Terminology:
+Node: A class that stores two values - a value and a pointer.
+LinkedList: A class that stores a single root Node that may point to other nodes, and also has several implemented methods for accessing the linked list.
+DoubleNode: A node that has a value along with two pointers - one pointing forward and one pointing backwards
+DoubleLinkedList: Same as LinkedList, except built for DoubleNodes.
+"""
 class Node():
     """A node class that stores a value and a pointer."""
     def __init__(self, data, next=None):
