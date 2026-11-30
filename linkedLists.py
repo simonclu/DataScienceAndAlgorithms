@@ -85,10 +85,12 @@ class LinkedList():
             this_node.set_next(Node(data, this_node.get_next()))
         self.size += 1
     def reverse(self):
+        """Returns a reversed LinkedList."""
         this_as_list = list(self)
         this_as_list.reverse()
         return LinkedList.toLinkedList(this_as_list)
     def rotate(self, k):
+        """Returns a LinkedList rotated k units to the right."""
         this_as_list = list(self)
         temp1 = this_as_list[:-(k + 1)]
         temp2 = this_as_list[-(k + 1):]
@@ -96,4 +98,4 @@ class LinkedList():
         temp2.reverse()
         rotated = temp1 + temp2
         rotated.reverse()
-        return rotated
+        return LinkedList.toLinkedList(rotated)
