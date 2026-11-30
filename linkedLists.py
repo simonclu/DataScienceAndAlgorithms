@@ -15,10 +15,17 @@ class LinkedList():
     """A linked list of Nodes containing several methods for modifying itself. The last node must point to None."""
     def __init__(self, root=None):
         self.root = root
-        self.size = 0 # TODO ADD SPECIFIC CODE TO SEPERATELY FIND LENGTH, AND ALSO ADD TO FUNCTIONS ADD, ADDTOEND
+    def __len__(self):
+        """This allows bool(LinkedList) to work, as well as helping lots of other functions and applications."""
+        this_node = self.root
+        length = 0
+        while this_node:
+            this_node = this_node.get_next()
+            length += 1
+        return length
     def __getitem__(self, index):
-        """This allows len(LinkedList) and iter(LinkedList), as well as list(LinkedList) to work. This also allows a LinkedList to be accessed in the form LinkedList[n]. Note: This will throw an IndexError if given a negative value."""
-        if index >= self.size or index < 0:
+        """This allows iter(LinkedList), as well as list(LinkedList) to work. This also allows a LinkedList to be accessed in the form LinkedList[n]. Note: This will throw an IndexError if given a negative value."""
+        if index >= len(self) or index < 0:
             raise IndexError
         this_node = self.root
         for i in range(index):
@@ -34,7 +41,6 @@ class LinkedList():
     def add(self, data):
         """Adds a Node containing the input data to the start of the linked list."""
         self.root = Node(data, next=self.root)
-        self.size += 1
     def remove(self, data):
         """Finds the first Node containing the input data, and removes it, but not any other Nodes."""
         this_node = self.root
@@ -66,7 +72,6 @@ class LinkedList():
         while this_node.get_next() != None:
             this_node = this_node.get_next()
         this_node.set_next(Node(data, None))
-        self.size += 1
     def insert(self, data, index):
         """Inserts a Node at a specific index. Using an index equal to self.size inserts at the end of the list."""
         if index > self.size:
